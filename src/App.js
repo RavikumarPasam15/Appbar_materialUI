@@ -17,7 +17,7 @@ import menImg from "./images/men.jpg";
 import rcImg from "./images/rc.jpeg";
 import ProductCards from "./components/ProductCards";
 
-function BasicNavbarWithImageAvatar() {
+function Navbar() {
   const [anchorEl, setAnchorEl] = useState(null);
 
   const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
@@ -25,10 +25,8 @@ function BasicNavbarWithImageAvatar() {
 
   return (
     <>
-      {/* Navbar */}
       <AppBar position="static">
         <Toolbar>
-          {/* Logo */}
           <Typography variant="h5" sx={{ mr: 2 }}>
             <img 
               src={rcImg} 
@@ -37,52 +35,43 @@ function BasicNavbarWithImageAvatar() {
             />
           </Typography>
 
-          {/* Nav Links */}
           <Button color="inherit">Home</Button>
-          <Button color="inherit">About</Button>
+               <Button color="inherit">About</Button>
           <Button color="inherit">Contact</Button>
 
-          {/* Search */}
           <Box sx={{ display: "flex", width:"300px", alignItems: "center", ml: 2, bgcolor: "rgba(255,255,255,0.15)", borderRadius: 1, pl: 1 }}>
             <SearchIcon />
             <InputBase placeholder="Search…" sx={{ color: "inherit", ml: 1 }} />
           </Box>
 
-          {/* Push right */}
           <Box sx={{ flexGrow: 1 }}></Box>
 
-          {/* Mail */}
           <IconButton color="inherit">
-            <Badge badgeContent={4} color="error">
+         <Badge badgeContent={4} color="error">
               <MailIcon />
-            </Badge>
+     </Badge>
           </IconButton>
 
-          {/* Notifications */}
           <IconButton color="inherit">
             <Badge badgeContent={10} color="error">
-              <NotificationsIcon />
-            </Badge>
+       <NotificationsIcon />
+      </Badge>
           </IconButton>
-
-          {/* Avatar */}
-          <IconButton color="inherit" onClick={handleMenuOpen}>
+       <IconButton color="inherit" onClick={handleMenuOpen}>
             <Avatar alt="User Name" src={menImg} sx={{ width: 32, height: 32 }} />
           </IconButton>
         </Toolbar>
       </AppBar>
 
-      {/* Menu */}
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleMenuClose}>
         <MenuItem onClick={handleMenuClose}>Profile</MenuItem>
         <MenuItem onClick={handleMenuClose}>My account</MenuItem>
         <MenuItem onClick={handleMenuClose}>Logout</MenuItem>
       </Menu>
 
-      {/* Products */}
       <ProductCards />
     </>
   );
 }
 
-export default BasicNavbarWithImageAvatar;
+export default Navbar;
